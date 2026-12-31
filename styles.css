@@ -1,0 +1,24 @@
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #0047AB; }
+#root { position: fixed; inset: 0; }
+.stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+button, input, textarea { font-family: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@keyframes pulse{0%,9%,100%{scale:1}4%{scale:1.1}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@keyframes grow-a{from{transform:scale(1);background:#0B1236}to{transform:scale(14);background:#121212}}
+@keyframes shrink-a{from{transform:scale(14);background:#121212}to{transform:scale(1);background:#0B1236}}
+@keyframes grow-m{from{transform:scale(1);background:#0B1236}to{transform:scale(14);background:#14181C}}
+@keyframes shrink-m{from{transform:scale(14);background:#14181C}to{transform:scale(1);background:#0B1236}}
+@keyframes hop{0%,16%,100%{translate:0 0}8%{translate:0 -5px}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{translate:0 34px;opacity:0}}
+@keyframes down{from{translate:0 -34px;opacity:0}}
+@keyframes open-1{from{transform:scale(1)}}
+@keyframes close-1{to{transform:scale(1)}}
+@keyframes open-0{from{transform:scale(0)}}
+@keyframes close-0{to{transform:scale(0)}}
+@keyframes vanish{to{opacity:0}}
+@keyframes label-out{from{opacity:1}}
+@keyframes label-in{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
