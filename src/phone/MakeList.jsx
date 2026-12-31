@@ -21,7 +21,7 @@ export default function MakeList({ v }) {
                 <Fragment key={n}>
                   <button type="button" onClick={s.add} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "6px", border: "0", borderBottom: "1px solid #D8D4C8", background: "#FFFFFF", color: "inherit", font: "inherit", textAlign: "left", cursor: "pointer" }}>
                     <span style={{ width: "44px", height: "44px", flex: "none", position: "relative", overflow: "hidden", display: "block" }}>
-                      <img src={s.src} alt="" crossOrigin="anonymous" onError={v.hideImage} style={{ position: "absolute", width: s.sheet, height: s.sheet, maxWidth: "none", left: s.x, top: s.y, objectFit: "cover" }} />
+                      <img src={s.src} alt="" onError={v.hideImage} style={{ position: "absolute", width: s.sheet, height: s.sheet, maxWidth: "none", left: s.x, top: s.y, objectFit: "cover" }} />
                     </span>
                     <span style={{ minWidth: "0", display: "flex", flexDirection: "column", fontFamily: "'Manrope', sans-serif" }}>
                       <span style={{ fontWeight: 800, fontSize: "14px" }}>
@@ -54,7 +54,7 @@ export default function MakeList({ v }) {
                     {p.hasArt && (
                       <>
                         <span style={{ width: "56px", height: "56px", flex: "none", position: "relative", overflow: "hidden", display: "block" }}>
-                          <img src={p.src} alt="" crossOrigin="anonymous" onError={v.hideImage} style={{ position: "absolute", width: p.sheet, height: p.sheet, maxWidth: "none", left: p.x, top: p.y, objectFit: "cover" }} />
+                          <img src={p.src} alt="" onError={v.hideImage} style={{ position: "absolute", width: p.sheet, height: p.sheet, maxWidth: "none", left: p.x, top: p.y, objectFit: "cover" }} />
                         </span>
                       </>
                     )}

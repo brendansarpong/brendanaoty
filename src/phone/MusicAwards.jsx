@@ -16,8 +16,8 @@ export default function MusicAwards({ v }) {
           </div>
           <div style={{ flex: "1", minHeight: "0", marginTop: "12px", overflowY: "auto", animation: v.sheetDown }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
-              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                Wish I finished in time/got to earlier
+              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                {v.text.wishTitle}
               </span>
               <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
                 <img src="images/kiss-all-the-time.jpg" alt="" style={{ width: "72px", height: "72px", flex: "none", objectFit: "cover" }} />
@@ -65,8 +65,8 @@ export default function MusicAwards({ v }) {
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
-              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                Biggest surprise hit
+              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                {v.text.surpriseTitle}
               </span>
               <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
                 <span style={{ width: "72px", height: "72px", flex: "none", position: "relative", overflow: "hidden", display: "block" }}>
@@ -83,8 +83,8 @@ export default function MusicAwards({ v }) {
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
-              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                Song intro
+              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                {v.text.introTitle}
                 <br />
               </span>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
@@ -99,10 +99,10 @@ export default function MusicAwards({ v }) {
                   <span style={{ fontWeight: 500, fontSize: "13px", color: "#B3B3B3" }}>
                     JPEGMAFIA
                   </span>
-                  {v.introLine && (
+                  {v.text.introNote && (
                     <>
                       <span style={{ fontWeight: 400, fontSize: "13px", lineHeight: "1.6", color: "#B3B3B3", whiteSpace: "pre-line" }}>
-                        {v.introLine}
+                        {v.text.introNote}
                       </span>
                     </>
                   )}
@@ -110,16 +110,16 @@ export default function MusicAwards({ v }) {
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
-              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                Best verse (tie)
+              <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                {v.text.verseTitle}
               </span>
               <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
                 <span style={{ width: "72px", height: "72px", flex: "none", position: "relative", overflow: "hidden", display: "block" }}>
                   <img src="images/albums.jpg" alt="" style={{ position: "absolute", width: "576px", height: "576px", maxWidth: "none", left: "-72px", top: "0px" }} />
                 </span>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px", fontFamily: "'Manrope', sans-serif" }}>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "18px", lineHeight: "1.3" }}>
-                    AJRadico on 1980
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "18px", lineHeight: "1.3", whiteSpace: "pre-line" }}>
+                    {v.text.firstVerse}
                   </span>
                   <span style={{ fontWeight: 500, fontSize: "13px", lineHeight: "1.3" }}>
                     A Sunflower Garden In Harlem Is Hard To Find
@@ -134,8 +134,8 @@ export default function MusicAwards({ v }) {
                   <img src="images/albums.jpg" alt="" style={{ position: "absolute", width: "576px", height: "576px", maxWidth: "none", left: "-504px", top: "-144px" }} />
                 </span>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px", fontFamily: "'Manrope', sans-serif" }}>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "18px", lineHeight: "1.3" }}>
-                    Sauce Walka on STOP SNITCHING
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "18px", lineHeight: "1.3", whiteSpace: "pre-line" }}>
+                    {v.text.secondVerse}
                   </span>
                   <span style={{ fontWeight: 500, fontSize: "13px", lineHeight: "1.3" }}>
                     Don't Be Dumb

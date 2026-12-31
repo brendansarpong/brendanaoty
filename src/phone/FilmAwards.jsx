@@ -18,14 +18,14 @@ export default function FilmAwards({ v }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                    Best viewing experience
+                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                    {v.text.viewingTitle}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25" }}>
-                    Dune 3
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25", whiteSpace: "pre-line" }}>
+                    {v.text.viewingPick}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 500, fontSize: "13px", lineHeight: "1.5" }}>
-                    (seen twice btw) (70mm)
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 500, fontSize: "13px", lineHeight: "1.5", whiteSpace: "pre-line" }}>
+                    {v.text.viewingNote}
                   </span>
                 </div>
                 <span style={{ width: "64px", height: "96px", flex: "none", position: "relative", overflow: "hidden", borderRadius: "4px" }}>
@@ -36,11 +36,11 @@ export default function FilmAwards({ v }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                    Best theater
+                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                    {v.text.theaterTitle}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25" }}>
-                    Lincoln Square
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25", whiteSpace: "pre-line" }}>
+                    {v.text.theaterPick}
                   </span>
                 </div>
               </div>
@@ -52,14 +52,14 @@ export default function FilmAwards({ v }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                    Most likely to be the subject of a retrospective video essay that claims the film is underrated
+                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                    {v.text.essayTitle}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25" }}>
-                    Digger
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25", whiteSpace: "pre-line" }}>
+                    {v.text.essayPick}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 500, fontSize: "13px", lineHeight: "1.5" }}>
-                    (I WAS THERE FROM THE JUMP - DIGGER FC IS CLOSED)
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 500, fontSize: "13px", lineHeight: "1.5", whiteSpace: "pre-line" }}>
+                    {v.text.essayNote}
                   </span>
                 </div>
                 <span style={{ width: "64px", height: "96px", flex: "none", position: "relative", overflow: "hidden", borderRadius: "4px" }}>
@@ -70,11 +70,11 @@ export default function FilmAwards({ v }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "18px 0", borderTop: "1px solid #3A3F47" }}>
               <div style={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
                 <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE" }}>
-                    Fell for it again award
+                  <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#AAB4BE", whiteSpace: "pre-line" }}>
+                    {v.text.fellTitle}
                   </span>
-                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25" }}>
-                    Avengers Doomsday
+                  <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 800, fontSize: "20px", lineHeight: "1.25", whiteSpace: "pre-line" }}>
+                    {v.text.fellPick}
                   </span>
                 </div>
                 <span style={{ width: "64px", height: "96px", flex: "none", position: "relative", overflow: "hidden", borderRadius: "4px" }}>

@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { ALBUMS, ALBUM_NOTES, FILMS, FILM_NOTES, FILM_SPRITE, GENRE, INTRO_LINE, POSTERS, SONGS, SPRITE, STAR } from './data.js';
+import { ALBUMS, FILMS, FILM_SPRITE, GENRE, POSTERS, SONGS, SPRITE, STAR } from './data.js';
 import { FLOOR, HALF, SIZE, WIDTH, clamp, drop, place, step } from './physics.js';
 import { findAlbums, post } from './network.js';
 import fit from './stage.js';
@@ -30,6 +30,16 @@ function choose() {
   return picks.sort(() => Math.random() - 0.5);
 }
 
+const TEXT = window.CONTENT || {};
+
+const shade = state => {
+  if (state.shot) return '#0B1236';
+  if (state.open || state.sending || state.extra === 'argue') return '#F4F1E8';
+  if (state.extra === 'music') return '#121212';
+  if (state.extra === 'film') return '#14181C';
+  return { albums: '#2A2A2A', movies: '#2C3440' }[state.view] || '#0047AB';
+};
+
 export default class App extends Component {
   state = { open: false, sending: false, query: '', remote: [], picks: [], song: '', artist: '', sender: '', back: null, mail: '', view: null, closing: false, pick: null, origin: { x: 119, y: 394, from: 1 }, leaving: false, extra: null, shot: '', rant: '', yelled: '', tab: 'albums', stage: fit() };
   falling = choose();
@@ -59,6 +69,10 @@ export default class App extends Component {
       for (let i = 0; i < 2400; i++) step(this.bodies, null, 1 / 240);
     }
     this.wake();
+  }
+
+  componentDidUpdate() {
+    this.tint();
   }
 
   componentWillUnmount() {
@@ -140,7 +154,7 @@ export default class App extends Component {
       image.crossOrigin = 'anonymous';
       image.onload = () => resolve(image);
       image.onerror = () => resolve(null);
-      image.src = src;
+      image.src = `${src}${src.startsWith('http') ? '?share' : ''}`;
     });
     const sheet = await load(SPRITE);
     const covers = await Promise.all(picks.slice(0, 10).map(pick => (pick.art === null && pick.src ? load(pick.src) : null)));
@@ -226,11 +240,12 @@ export default class App extends Component {
   }
 
   async send() {
-    const { song, artist, sender, mail } = this.state;
+    const { song, artist, sender, back, mail } = this.state;
     if (!song.trim() || mail === 'sending') return;
-    this.setState({ mail: 'sending', back: null });
+    this.setState({ mail: 'sending', back: mail === 'failed' && back ? back : this.random(SONGS) });
     const sent = await post({ subject: 'Song rec', song, artist, name: sender });
-    this.setState(sent ? { mail: 'sent', back: this.random(SONGS), song: '', artist: '' } : { mail: 'failed' });
+    if (this.state.mail !== 'sending') return;
+    this.setState(sent ? { mail: 'sent', song: '', artist: '' } : { mail: 'failed' });
   }
 
   async argue() {
@@ -279,7 +294,8 @@ export default class App extends Component {
         ? { box: `0 0 ${stage.width} 260`, length: stage.width + 48, bottom: `${stage.height - 192}px` }
         : { box: `0 0 ${stage.width} ${stage.height}`, length: stage.width + 34, bottom: stage.height + 6 },
       head: `${Math.min(300, Math.round(stage.height * 0.33))}px`,
-      introLine: INTRO_LINE,
+      text: { ...TEXT.awards, argue: TEXT.argue },
+      thanks: mail !== 'failed',
       hideImage: e => { e.currentTarget.style.visibility = 'hidden'; },
       setRoot: this.setRoot,
       covers: this.falling.map(([i, artist, title], n) => ({ ...offset(i, SIZE), alt: `${title} by ${artist}`, start: this.starts[n], grab: e => this.grab(n, e) })),
@@ -316,8 +332,8 @@ export default class App extends Component {
       showAlbumList: () => this.setState({ tab: 'albums' }),
       showSongList: () => this.setState({ tab: 'songs' }),
       songRows: view === 'albums' && this.state.tab === 'songs' ? SONGS.map(([title, artist], n) => ({ title, artist, enter: `down .3s ease-out ${(Math.min(n, 9) * 0.03).toFixed(2)}s backwards` })) : [],
-      albumRows: view === 'albums' && this.state.tab !== 'songs' ? ALBUMS.map(([i, artist, title], n) => ({ id: i, ...this.row(`a${i}`, n + 1, '#1DB954'), rank: n < 39 ? n + 1 : '', honorable: n === 39, review: ALBUM_NOTES[title] || '', art: `${n === 0 ? 104 : n < 3 ? 72 : 56}px`, sheet: `${(n === 0 ? 104 : n < 3 ? 72 : 56) * 8}px`, ...offset(i, n === 0 ? 104 : n < 3 ? 72 : 56), artist, title })) : [],
-      filmRows: view === 'movies' ? FILMS.map(([i, title, stars, liked, times, format], n) => ({ ...this.row(`m${i}`, n + 1, '#FF8000', 5), review: FILM_NOTES[title] || '', title, format, times: `${times}×`, again: times > 1, fill: `${stars * 20}%`, ratingLabel: `${stars} out of 5 stars`, heart: liked ? '#FF8000' : '#667788', ...poster(i, n === 0 ? 88 : n < 3 ? 60 : 46) })) : [],
+      albumRows: view === 'albums' && this.state.tab !== 'songs' ? ALBUMS.map(([i, artist, title], n) => ({ id: i, ...this.row(`a${i}`, n + 1, '#1DB954'), rank: n < 39 ? n + 1 : '', honorable: n === 39, review: TEXT.albumReviews?.[title] || '', art: `${n === 0 ? 104 : n < 3 ? 72 : 56}px`, sheet: `${(n === 0 ? 104 : n < 3 ? 72 : 56) * 8}px`, ...offset(i, n === 0 ? 104 : n < 3 ? 72 : 56), artist, title })) : [],
+      filmRows: view === 'movies' ? FILMS.map(([i, title, stars, liked, times, format], n) => ({ ...this.row(`m${i}`, n + 1, '#FF8000', 5), review: TEXT.movieReviews?.[title] || '', title, format, times: `${times}×`, again: times > 1, fill: `${stars * 20}%`, ratingLabel: `${stars} out of 5 stars`, heart: liked ? '#FF8000' : '#667788', ...poster(i, n === 0 ? 88 : n < 3 ? 60 : 46) })) : [],
       pickKind: pick?.kind,
       musicAwards: this.state.extra === 'music',
       filmAwards: this.state.extra === 'films',
@@ -383,6 +399,17 @@ export default class App extends Component {
       backSong: back?.[0],
       backArtist: back?.[1]
     };
+  }
+
+  tint() {
+    const color = shade(this.state);
+    if (color === this.color) return;
+    this.color = color;
+    [document.documentElement, document.body, document.getElementById('root')].forEach(el => { el.style.background = color; });
+    const old = document.querySelector('meta[name="theme-color"]');
+    const next = old.cloneNode();
+    next.content = color;
+    old.replaceWith(next);
   }
 
   render() {

@@ -12,8 +12,8 @@ export default function Albums({ v }) {
             ALBUMS
           </h2>
           <div style={{ position: "relative", display: "flex", gap: "10px" }}>
-            <a href="https://open.spotify.com/user/brendansarpong" target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "22px", background: "#1DB954", color: "#0B0F0C", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}>
-              My Spotify
+            <a href="https://open.spotify.com/playlist/5NjF4KDfkzYXyYNAavhcUp" target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "22px", background: "#1DB954", color: "#0B0F0C", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}>
+              Open Playlist
             </a>
             <button type="button" onClick={v.openMusicAwards} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", border: "2px solid #1DB954", borderRadius: "22px", background: "#14181C", color: "#FFFFFF", font: "inherit", fontSize: "14px", fontWeight: 700, cursor: "pointer" }}>
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#1DB954">
@@ -90,7 +90,7 @@ export default function Albums({ v }) {
                       <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: "14px", color: "#B3B3B3" }}>
                         {r.artist}
                       </span>
-                      <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", color: "#E9D29A", lineHeight: "1.6", whiteSpace: "pre-line" }}>
+                      <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", color: "#A9CBEA", lineHeight: "1.6", whiteSpace: "pre-line" }}>
                         {r.review}
                       </span>
                     </button>
@@ -121,7 +121,7 @@ export default function Albums({ v }) {
                         <span style={{ fontSize: "13px", color: "#B3B3B3" }}>
                           {r.artist}
                         </span>
-                        <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", color: "#E9D29A", lineHeight: "1.6", whiteSpace: "pre-line" }}>
+                        <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", color: "#A9CBEA", lineHeight: "1.6", whiteSpace: "pre-line" }}>
                           {r.review}
                         </span>
                       </span>
@@ -133,9 +133,6 @@ export default function Albums({ v }) {
           )}
           {v.onSongs && (
             <>
-              <a href="https://open.spotify.com/playlist/5NjF4KDfkzYXyYNAavhcUp" target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", marginBottom: "16px", borderRadius: "24px", background: "#FFFFFF", color: "#0B0F0C", fontSize: "14px", fontWeight: 800, textDecoration: "none" }}>
-                Open the playlist on Spotify
-              </a>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", columnGap: "24px" }}>
                 {v.songRows.map((t, n) => (
                   <Fragment key={n}>

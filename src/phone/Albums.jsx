@@ -17,8 +17,8 @@ export default function Albums({ v }) {
                 </h2>
                 <div style={{ position: "relative", animation: v.up }}>
                   <span style={{ display: "flex", gap: "10px" }}>
-                    <a href="https://open.spotify.com/user/brendansarpong" target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "22px", background: "#1DB954", color: "#0B0F0C", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}>
-                      My Spotify
+                    <a href="https://open.spotify.com/playlist/5NjF4KDfkzYXyYNAavhcUp" target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 22px", borderRadius: "22px", background: "#1DB954", color: "#0B0F0C", fontSize: "14px", fontWeight: 700, textDecoration: "none" }}>
+                      Open Playlist
                     </a>
                     <button type="button" onClick={v.openMusicAwards} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", border: "2px solid #1DB954", borderRadius: "22px", background: "#14181C", color: "#FFFFFF", font: "inherit", fontSize: "14px", fontWeight: 700, cursor: "pointer" }}>
                       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#1DB954">
@@ -38,13 +38,6 @@ export default function Albums({ v }) {
                 </button>
               </div>
               <div style={{ padding: "0 14px 24px" }}>
-                {v.onSongs && (
-                  <>
-                    <a href="https://open.spotify.com/playlist/5NjF4KDfkzYXyYNAavhcUp" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "48px", margin: "4px 0 8px", borderRadius: "24px", background: "#FFFFFF", color: "#0B0F0C", fontSize: "14px", fontWeight: 800, textDecoration: "none", animation: v.down }}>
-                      Open the playlist on Spotify
-                    </a>
-                  </>
-                )}
                 {v.songRows.map((t, n) => (
                   <Fragment key={n}>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "11px 0 11px 6px", borderBottom: "1px solid #262626", fontFamily: "'Manrope', sans-serif", animation: t.enter }}>
@@ -81,7 +74,7 @@ export default function Albums({ v }) {
                           <span style={{ fontSize: "13px", color: "#B3B3B3" }}>
                             {r.artist}
                           </span>
-                          <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#E9D29A", whiteSpace: "pre-line" }}>
+                          <span style={{ fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontStyle: "italic", fontSize: "13px", lineHeight: "1.5", color: "#A9CBEA", whiteSpace: "pre-line" }}>
                             {r.review}
                           </span>
                         </span>

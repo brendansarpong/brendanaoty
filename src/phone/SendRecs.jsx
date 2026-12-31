@@ -24,6 +24,11 @@ export default function SendRecs({ v }) {
             {v.back && (
               <>
                 <div style={{ padding: "20px", background: "#0B1236", color: "#F4F1E8", display: "flex", flexDirection: "column", gap: "6px", animation: "rise .4s ease-out backwards" }}>
+                  {v.thanks && (
+                    <span style={{ fontFamily: "'Schibsted Grotesk', sans-serif", fontWeight: 900, fontSize: "28px" }}>
+                      Thanks!
+                    </span>
+                  )}
                   <span>
                     Your rec back
                   </span>

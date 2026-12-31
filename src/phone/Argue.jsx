@@ -14,7 +14,7 @@ export default function Argue({ v }) {
               </button>
             </div>
             <p style={{ margin: "0", fontFamily: "'Libre Baskerville', serif", fontWeight: 400, fontSize: "16px", lineHeight: "1.6" }}>
-              {"If you think I'm wrong about something tell me below "}
+              {v.text.argue}
             </p>
             <textarea aria-label="Your critique" rows="7" value={v.rant} onChange={v.setRant} style={{ boxSizing: "border-box", width: "100%", flex: "none", padding: "14px", border: "2px solid #0B1236", background: "#FFFFFF", color: "#0B1236", font: "inherit", fontSize: "16px", resize: "none" }} />
             <button type="button" onClick={v.yell} style={{ height: "48px", flex: "none", border: "0", background: "#FF4500", color: "#0B1236", font: "inherit", fontWeight: 900, fontSize: "17px", cursor: "pointer" }}>
