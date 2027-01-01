@@ -25,6 +25,7 @@ She alright in the end, lean left like Charlie Kirk`,
     essayNote: `(I WAS THERE FROM THE JUMP - DIGGER FC IS CLOSED)`,
     fellTitle: `Fell for it again award`,
     fellPick: `Avengers Doomsday`,
+    fellNote: `I knew it would be a mess and I still watched day one. Ball up top`,
   },
   albumReviews: {
     "Of Earth & Wires": `Had no clue who Dua Saleh was before tapping in to this so I was woefully late to the party, excited to see where she goes next`,
